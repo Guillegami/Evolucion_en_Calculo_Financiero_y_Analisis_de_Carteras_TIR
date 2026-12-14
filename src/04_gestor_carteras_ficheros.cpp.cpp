@@ -1,7 +1,7 @@
 /* Equipo A02
-    Alejandro Córdoba Ruiz
+    Alejandro CÃ³rdoba Ruiz
     Jorge Martinez Clavero
-    Guillermo García de Miguel
+    Guillermo GarcÃ­a de Miguel
 */
 #include <iostream>
 #include <cstdio>
@@ -22,15 +22,15 @@ struct fecha
 typedef struct fecha Fecha;
 
 
-/** Representa una operación de compra o venta
-    de un cierto número de participaciones del fondo
-    cuyo identificador se almacena en el campo 'idFondo'. El número
-    de unidades (participaciones) es positivo si la operación
+/** Representa una operaciÃ³n de compra o venta
+    de un cierto nÃºmero de participaciones del fondo
+    cuyo identificador se almacena en el campo 'idFondo'. El nÃºmero
+    de unidades (participaciones) es positivo si la operaciÃ³n
     es una compra; es negativo si se trata de un venta.
     El campo 'precioUnidad' es el precio de compra/venta
-    de cada participación en esta operación.
-    El valor de la operación es el resultado, positivo
-    o negativo, de multiplicar el número de participaciones
+    de cada participaciÃ³n en esta operaciÃ³n.
+    El valor de la operaciÃ³n es el resultado, positivo
+    o negativo, de multiplicar el nÃºmero de participaciones
     por su precio.
 */
 struct operacion
@@ -42,10 +42,10 @@ struct operacion
 typedef struct operacion Operacion;
 
 
-/** Representa un fondo de inversión
+/** Representa un fondo de inversiÃ³n
     cuyo identificador se almacena en el campo 'idFondo'.
-    El nombre del fondo está en el campo 'nombreFondo'.
-    El campo 'precio' es el precio de cada participación del fondo
+    El nombre del fondo estÃ¡ en el campo 'nombreFondo'.
+    El campo 'precio' es el precio de cada participaciÃ³n del fondo
     en la fecha 'fechaReferencia'
 */
 struct fondo
@@ -58,10 +58,10 @@ struct fondo
 typedef struct fondo Fondo;
 
 
-/** Representa una función cuya expresión analítica
-    es la suma de una colección de términos de la forma
-    C·z^t. El coeficiente C y el exponente t del término
-    i-ésimo se almacenan en las correspondientes
+/** Representa una funciÃ³n cuya expresiÃ³n analÃ­tica
+    es la suma de una colecciÃ³n de tÃ©rminos de la forma
+    CÂ·z^t. El coeficiente C y el exponente t del tÃ©rmino
+    i-Ã©simo se almacenan en las correspondientes
     componentes de los arrays 'coeficiente' y 'exponente'.
 */
 struct funcion
@@ -85,56 +85,56 @@ struct tirFondo
 typedef struct tirFondo TirFondo;
 
 
-/** Determina si un año es o no bisiesto.
+/** Determina si un aÃ±o es o no bisiesto.
 
-    Entradas: un entero (a>1700), el año (parámetro dato)
-    Salidas:  true si y sólo si a representa un
-        año bisiesto en el calendario gregoriano
-        (resultado de la función).
+    Entradas: un entero (a>1700), el aÃ±o (parÃ¡metro dato)
+    Salidas:  true si y sÃ³lo si a representa un
+        aÃ±o bisiesto en el calendario gregoriano
+        (resultado de la funciÃ³n).
 */
 bool esBisiesto(int a);
 
 
-/** Calcula el número de días de un año. Esto es,
-    devuelve 366 si el año es bisiesto y 365 en otro caso.
+/** Calcula el nÃºmero de dÃ­as de un aÃ±o. Esto es,
+    devuelve 366 si el aÃ±o es bisiesto y 365 en otro caso.
 
-    Entradas: un entero (a>1700), el año (parámetro dato)
-    Salidas:  un entero, el número de días del año a
-        según el calendario gregoriano (resultado de función).
+    Entradas: un entero (a>1700), el aÃ±o (parÃ¡metro dato)
+    Salidas:  un entero, el nÃºmero de dÃ­as del aÃ±o a
+        segÃºn el calendario gregoriano (resultado de funciÃ³n).
 */
 int diasAgno(int a);
 
 
-/** Calcula el número de días de un mes en un año dado.
+/** Calcula el nÃºmero de dÃ­as de un mes en un aÃ±o dado.
 
-    Entradas: dos enteros, 1<=m<=12 (el mes) y a>1700 el año.
-        (parámetros dato)
-    Salidas:  un entero, el número de días del mes m en el
-        año a según el calendario gregoriano (res. de función).
+    Entradas: dos enteros, 1<=m<=12 (el mes) y a>1700 el aÃ±o.
+        (parÃ¡metros dato)
+    Salidas:  un entero, el nÃºmero de dÃ­as del mes m en el
+        aÃ±o a segÃºn el calendario gregoriano (res. de funciÃ³n).
 */
 int diasMes(int m, int a);
 
 
-/** Dada una fecha, calcula la fracción de año que ha transcurrido
-    desde el comienzo del año hasta las 00:00:00 horas del día
-    que representa la fecha. Esto es, el número real (entre 0 y 1)
-    que resulta al dividir el número de días desde el principio de
-    año hasta el día de la fecha dividido por el número total de días
-    del año.
+/** Dada una fecha, calcula la fracciÃ³n de aÃ±o que ha transcurrido
+    desde el comienzo del aÃ±o hasta las 00:00:00 horas del dÃ­a
+    que representa la fecha. Esto es, el nÃºmero real (entre 0 y 1)
+    que resulta al dividir el nÃºmero de dÃ­as desde el principio de
+    aÃ±o hasta el dÃ­a de la fecha dividido por el nÃºmero total de dÃ­as
+    del aÃ±o.
 
-    Entradas: una fecha válida (parámetro dato).
-    Salidas:  un real, la fracción de año transcurrida hasta la fecha
-        (resultado de función).
+    Entradas: una fecha vÃ¡lida (parÃ¡metro dato).
+    Salidas:  un real, la fracciÃ³n de aÃ±o transcurrida hasta la fecha
+        (resultado de funciÃ³n).
 */
 double fraccionAgno(Fecha f);
 
 
-/** Calcula el número de años transcurridos entre dos fechas.
+/** Calcula el nÃºmero de aÃ±os transcurridos entre dos fechas.
 
     Entradas: dos fechas, f1 y f2, tales que f1 es anterior a f2
-        (parámetros dato).
-    Salidas:  un real, el número de años transcurridos entre las
-        dos fechas (resultado de función).
+        (parÃ¡metros dato).
+    Salidas:  un real, el nÃºmero de aÃ±os transcurridos entre las
+        dos fechas (resultado de funciÃ³n).
 */
 double agnosEntreDosFechas(Fecha f1, Fecha f2);
 
@@ -144,55 +144,55 @@ double agnosEntreDosFechas(Fecha f1, Fecha f2);
     0 si las fechas son iguales y
     1 si la primera es posterior a la segunda.
 
-    Entradas: dos fechas (parámetro dato)
-    Salidas:  un entero, indicando cual es anterior (res. función).
+    Entradas: dos fechas (parÃ¡metro dato)
+    Salidas:  un entero, indicando cual es anterior (res. funciÃ³n).
 */
 int fechaAnterior(Fecha f1, Fecha f2);
 
 
-/** Dada una operación de compra/venta de unidades de un fondo,
-    calcula el valor de la operación, que será
+/** Dada una operaciÃ³n de compra/venta de unidades de un fondo,
+    calcula el valor de la operaciÃ³n, que serÃ¡
     positivo si se trata de una compra y negativo si es una venta.
 
-    Entradas: una operación (parámetro dato)
-    Salidas:  un real, el precio total de la operación (res. función).
+    Entradas: una operaciÃ³n (parÃ¡metro dato)
+    Salidas:  un real, el precio total de la operaciÃ³n (res. funciÃ³n).
 */
 double calculaCapital(Operacion o);
 
 
-/** Evalúa una función, representada por un dato de tipo Función,
+/** EvalÃºa una funciÃ³n, representada por un dato de tipo FunciÃ³n,
     en un punto x.
 
-    Entradas: una función, f, y un real x (parámetros dato)
-    Salidas:  el real f(x)  (resultado de función).
+    Entradas: una funciÃ³n, f, y un real x (parÃ¡metros dato)
+    Salidas:  el real f(x)  (resultado de funciÃ³n).
 */
 double evaluaFuncion(double x, Funcion f);
 
 
-/** Dado un dato de tipo Funcion, calcula una de sus raíces en el
+/** Dado un dato de tipo Funcion, calcula una de sus raÃ­ces en el
     intervalo [0,3].
 
-    Entradas: un dato, f, de tipo Funcion (parámetro dato)
-    Salidas:  un real en el intervalo [0,3] que es raíz de f
-        (resultado de función).
+    Entradas: un dato, f, de tipo Funcion (parÃ¡metro dato)
+    Salidas:  un real en el intervalo [0,3] que es raÃ­z de f
+        (resultado de funciÃ³n).
 */
 double calculaTIR(Funcion f);
 
 /** Dado un puntero f a una estructura de tipo FILE que apunta a un fichero
-    de texto tipo fFondo abierto para lectura, lee la información necesaria
+    de texto tipo fFondo abierto para lectura, lee la informaciÃ³n necesaria
     para construir un dato de tipo Fondo.
 
-    Entradas: un puntero f (parámetro dato), una variable de tipo fondo
-    donde se guardará los datos del fichero (parámetro resultado).
-    Salidas:una variable de tipo fondo (resultado de la función).
+    Entradas: un puntero f (parÃ¡metro dato), una variable de tipo fondo
+    donde se guardarÃ¡ los datos del fichero (parÃ¡metro resultado).
+    Salidas:una variable de tipo fondo (resultado de la funciÃ³n).
 */
 void leeFondo(FILE *f,Fondo &fon);
 
-/** Dado un array de registros de tipo TirFondo así
-    como su número de componentes, devuelve ese mismo
+/** Dado un array de registros de tipo TirFondo asÃ­
+    como su nÃºmero de componentes, devuelve ese mismo
     array ordenado en orden creciente de fecha
 
-    Entradas: un array de tipo TirFondo, un entero con el número de componentes (parámetro dato)
+    Entradas: un array de tipo TirFondo, un entero con el nÃºmero de componentes (parÃ¡metro dato)
     Salidas: El anterior array ordenado de menor a mayor (dato-resultado)
 */
 void ordenaCrecientePorFecha(TirFondo t[], int na);
@@ -272,7 +272,7 @@ return 0;
 }
 
 
-/** Determina si un año es o no bisiesto.
+/** Determina si un aÃ±o es o no bisiesto.
 */
 bool esBisiesto(int a)
 {
@@ -280,8 +280,8 @@ bool esBisiesto(int a)
 }
 
 
-/** Calcula el número de días de un año. Esto es,
-    devuelve 366 si el año es bisiesto y 365 en otro caso.
+/** Calcula el nÃºmero de dÃ­as de un aÃ±o. Esto es,
+    devuelve 366 si el aÃ±o es bisiesto y 365 en otro caso.
 */
 int diasAgno(int a)
 {
@@ -290,7 +290,7 @@ int diasAgno(int a)
 }
 
 
-/** Calcula el número de días de un mes en un año dado.
+/** Calcula el nÃºmero de dÃ­as de un mes en un aÃ±o dado.
 */
 int diasMes(int m, int a)
 {
@@ -310,11 +310,11 @@ int diasMes(int m, int a)
 }
 
 
-/** Dada una fecha, calcula la fracción de año que ha transcurrido
-    desde el comienzo del año hasta el día que representa la fecha.
-    Esto es, el número real (entre 0 y 1) que resulta al dividir
-    el número de días desde el principio de año hasta el día de la
-    fecha dividido por el número total de días del año.
+/** Dada una fecha, calcula la fracciÃ³n de aÃ±o que ha transcurrido
+    desde el comienzo del aÃ±o hasta el dÃ­a que representa la fecha.
+    Esto es, el nÃºmero real (entre 0 y 1) que resulta al dividir
+    el nÃºmero de dÃ­as desde el principio de aÃ±o hasta el dÃ­a de la
+    fecha dividido por el nÃºmero total de dÃ­as del aÃ±o.
 */
 double fraccionAgno(Fecha f)
 {
@@ -327,7 +327,7 @@ double fraccionAgno(Fecha f)
 }
 
 
-/** Calcula el número de años transcurridos entre dos fechas.
+/** Calcula el nÃºmero de aÃ±os transcurridos entre dos fechas.
 */
 double agnosEntreDosFechas(Fecha f1, Fecha f2)
 {
@@ -346,8 +346,8 @@ int fechaAnterior(Fecha f1, Fecha f2)
 }
 
 
-/** Dada una operación de compra/venta de unidades de un producto
-    financiero, calcula el valor de la operación, que será
+/** Dada una operaciÃ³n de compra/venta de unidades de un producto
+    financiero, calcula el valor de la operaciÃ³n, que serÃ¡
     positivo si se trata de una compra y negativo si es una venta.
 */
 double calculaCapital(Operacion o)
@@ -356,7 +356,7 @@ double calculaCapital(Operacion o)
 }
 
 
-/** Evalúa una función, representada por un dato de tipo Función,
+/** EvalÃºa una funciÃ³n, representada por un dato de tipo FunciÃ³n,
     en un punto x.
 */
 double evaluaFuncion(double x, Funcion f)
@@ -368,7 +368,7 @@ double evaluaFuncion(double x, Funcion f)
 }
 
 
-/** Dado un dato de tipo Funcion, calcula una de sus raíces en el
+/** Dado un dato de tipo Funcion, calcula una de sus raÃ­ces en el
     intervalo [0,3].
 */
 double calculaTIR(Funcion f)
@@ -387,7 +387,7 @@ double calculaTIR(Funcion f)
 }
 
 /** Dado un puntero f a una estructura de tipo FILE que apunta a un fichero
-    de texto tipo fFondo abierto para lectura, lee la información necesaria
+    de texto tipo fFondo abierto para lectura, lee la informaciÃ³n necesaria
     para construir un dato de tipo Fondo.
 */
 void leeFondo(FILE *f,Fondo &fon){
@@ -396,8 +396,8 @@ void leeFondo(FILE *f,Fondo &fon){
   fgets(fon.nombreFondo, MAX_CHAR, f);
 }
 
-/** Dado un array de registros de tipo TirFondo así
-    como su número de componentes, devuelve ese mismo
+/** Dado un array de registros de tipo TirFondo asÃ­
+    como su nÃºmero de componentes, devuelve ese mismo
     array ordenado en orden creciente de fecha.
 */
 void ordenaCrecientePorFecha(TirFondo t[], int na){
