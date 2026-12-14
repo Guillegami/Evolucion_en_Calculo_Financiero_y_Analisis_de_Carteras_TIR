@@ -1,7 +1,7 @@
 /* Equipo A02
-    Alejandro CÛrdoba Ruiz
+    Alejandro C√≥rdoba Ruiz
     Jorge Martinez Clavero
-    Guillermo GarcÌa de Miguel
+    Guillermo Garc√≠a de Miguel
 */
 #include <iostream>
 #include <cstdio>
@@ -23,15 +23,15 @@ struct fecha
 };
 typedef struct fecha Fecha;
 
-/** Representa una operaciÛn de compra o venta
-    de un cierto n˙mero de participaciones del fondo
-    cuyo nombre se almacena en el campo 'fondo'. El n˙mero
-    de unidades (participaciones)es positivo si la operaciÛn
+/** Representa una operaci√≥n de compra o venta
+    de un cierto n√∫mero de participaciones del fondo
+    cuyo nombre se almacena en el campo 'fondo'. El n√∫mero
+    de unidades (participaciones)es positivo si la operaci√≥n
     es una compra; es negativo si se trata de un venta.
     El campo 'precioUnidad' es el precio de compra/venta
-    de cada participaciÛn en esta operaciÛn.
-    El valor de la operaciÛn es el resultado, positivo
-    o negativo, de multiplicar el n˙mero de participaciones
+    de cada participaci√≥n en esta operaci√≥n.
+    El valor de la operaci√≥n es el resultado, positivo
+    o negativo, de multiplicar el n√∫mero de participaciones
     por su precio.
 */
 
@@ -43,9 +43,9 @@ struct operacion
 };
 typedef struct operacion Operacion;
 
-/** Representa una cartera de inversiÛn. Esto es,
+/** Representa una cartera de inversi√≥n. Esto es,
     las operaciones realizadas sobre una
-    colecciÛn de fondos, que pueden ser distintos.
+    colecci√≥n de fondos, que pueden ser distintos.
 */
 
 struct cartera
@@ -55,10 +55,10 @@ struct cartera
 };
 typedef struct cartera Cartera;
 
-/** Representa una funciÛn cuya expresiÛn analÌtica
-    es la suma de una colecciÛn de tÈrminos de la forma
-    C∑z^t. El coeficiente C y el exponente t del tÈrmino
-    i-Èsimo se almacenan en las correspondientes
+/** Representa una funci√≥n cuya expresi√≥n anal√≠tica
+    es la suma de una colecci√≥n de t√©rminos de la forma
+    C¬∑z^t. El coeficiente C y el exponente t del t√©rmino
+    i-√©simo se almacenan en las correspondientes
     componentes de los arrays 'coeficientes' y 'exponente'.
 */
 
@@ -81,24 +81,24 @@ struct tirFondo
 typedef struct tirFondo TirFondo;
 
 //Funciones de fechas
-/** Determina si un aÒo es o no bisiesto.
+/** Determina si un a√±o es o no bisiesto.
 
-    Entradas: un entero (a>1700), el aÒo (par·metro dato)
-    Salidas:  true si y sÛlo si a representa un
-    aÒo bisiesto en el calendario gregoriano
-    (resultado de la funciÛn).
+    Entradas: un entero (a>1700), el a√±o (par√°metro dato)
+    Salidas:  true si y s√≥lo si a representa un
+    a√±o bisiesto en el calendario gregoriano
+    (resultado de la funci√≥n).
 */
 
 bool esBisiesto(int a)
 {
     return (a%400==0) || (a%4==0 && a%100!=0);
 }
-/** Calcula el n˙mero de dÌas de una aÒo. Esto es,
-    devuelve 366 si el aÒo es bisiesto y 365 en otro caso.
+/** Calcula el n√∫mero de d√≠as de una a√±o. Esto es,
+    devuelve 366 si el a√±o es bisiesto y 365 en otro caso.
 
-    Entradas: un entero (a>1700), el aÒo (par·metro dato)
-    Salidas:  un entero, el n˙mero de dÌas del aÒo a
-    seg˙n el calendario gregoriano (resultado de funciÛn).
+    Entradas: un entero (a>1700), el a√±o (par√°metro dato)
+    Salidas:  un entero, el n√∫mero de d√≠as del a√±o a
+    seg√∫n el calendario gregoriano (resultado de funci√≥n).
 */
 
 int diasAgno(int a)
@@ -106,12 +106,12 @@ int diasAgno(int a)
     if(esBisiesto(a))return 366;
     else return 365;
 }
-/** Calcula el n˙mero de dÌas de un mes en un aÒo dado.
+/** Calcula el n√∫mero de d√≠as de un mes en un a√±o dado.
 
-    Entradas: dos enteros, 1<=m<=12 (el mes) y a>1700 el aÒo.
-    (par·metros dato)
-    Salidas:  un entero, el n˙mero de dÌas del mes m en el
-    aÒo a seg˙n el calendario gregoriano (res. de funciÛn).
+    Entradas: dos enteros, 1<=m<=12 (el mes) y a>1700 el a√±o.
+    (par√°metros dato)
+    Salidas:  un entero, el n√∫mero de d√≠as del mes m en el
+    a√±o a seg√∫n el calendario gregoriano (res. de funci√≥n).
 */
 
 int diasMes(int m, int a)
@@ -131,16 +131,16 @@ int diasMes(int m, int a)
     }
 }
 
-/** Dada una fecha, calcula la fracciÛn de aÒo que ha transcurrido
-    desde el comienzo del aÒo hasta las 00:00:00 horas del dÌa
-    que representa la fecha. Esto es, el n˙mero real (entre 0 y 1)
-    que resulta al dividir el n˙mero de dÌas desde el principio de
-    aÒo hasta el dÌa de la fecha dividido por el n˙mero total de dÌas
-    del aÒo.
+/** Dada una fecha, calcula la fracci√≥n de a√±o que ha transcurrido
+    desde el comienzo del a√±o hasta las 00:00:00 horas del d√≠a
+    que representa la fecha. Esto es, el n√∫mero real (entre 0 y 1)
+    que resulta al dividir el n√∫mero de d√≠as desde el principio de
+    a√±o hasta el d√≠a de la fecha dividido por el n√∫mero total de d√≠as
+    del a√±o.
 
-    Entradas: una fecha v·lida (par·metro dato).
-    Salidas:  un real, la fracciÛn de aÒo transcurrida hasta la fecha
-    (resultado de funciÛn).
+    Entradas: una fecha v√°lida (par√°metro dato).
+    Salidas:  un real, la fracci√≥n de a√±o transcurrida hasta la fecha
+    (resultado de funci√≥n).
 */
 
 double fraccionAgno(Fecha f)
@@ -153,17 +153,17 @@ double fraccionAgno(Fecha f)
     return dias/diasAgno(f.agno);
 }
 
-/** Calcula el n˙mero de aÒos transcurridos entre dos fechas. Se supone
+/** Calcula el n√∫mero de a√±os transcurridos entre dos fechas. Se supone
     que la primera fecha es anterior a la segunda.
-       Por ejemplo, los aÒos transcurridos entre el 30/06/2001 y el
-    30/06/2003 es exactamente 2.0 aÒos. Sin embargo, entre el 30/07/2000
-    y el 30/06/2003 han transcurrido 2,998615 aÒos aproximadamente
-    (la razÛn es que 2000 fue un aÒo bisiesto). Y entre el 10/01/2001 y
-    el 25/09/2003 transcurrieron 2,796849 aÒos.
+       Por ejemplo, los a√±os transcurridos entre el 30/06/2001 y el
+    30/06/2003 es exactamente 2.0 a√±os. Sin embargo, entre el 30/07/2000
+    y el 30/06/2003 han transcurrido 2,998615 a√±os aproximadamente
+    (la raz√≥n es que 2000 fue un a√±o bisiesto). Y entre el 10/01/2001 y
+    el 25/09/2003 transcurrieron 2,796849 a√±os.
 
-    Entradas: dos datos tipo fechas v·lidos. par·metros dato.
-    Salidas: un n˙mero real que representa los aÒos de distancia
-    entre las dos fechas (resultado de la funciÛn).
+    Entradas: dos datos tipo fechas v√°lidos. par√°metros dato.
+    Salidas: un n√∫mero real que representa los a√±os de distancia
+    entre las dos fechas (resultado de la funci√≥n).
 */
 
 double agnosEntreDosFechas(Fecha f1, Fecha f2)
@@ -171,12 +171,12 @@ double agnosEntreDosFechas(Fecha f1, Fecha f2)
     return (f2.agno-f1.agno)+(fraccionAgno(f2)-fraccionAgno(f1));
 }
 
-/** Dada una operaciÛn de compra/venta de unidades de un fondo,
-    calcula el valor de la operaciÛn, que ser·
+/** Dada una operaci√≥n de compra/venta de unidades de un fondo,
+    calcula el valor de la operaci√≥n, que ser√°
     positivo si se trata de una compra y negativo si es una venta.
 
-    Entradas: una operacion par·metro dato.
-    Salidas: un real que representa el valor de una compra/venta (resultado funciÛn).
+    Entradas: una operacion par√°metro dato.
+    Salidas: un real que representa el valor de una compra/venta (resultado funci√≥n).
 */
 
 double calculaCapital(Operacion o)
@@ -184,11 +184,11 @@ double calculaCapital(Operacion o)
     return o.unidades*o.precioUnidad;
 }
 
-/** Eval˙a una funciÛn, representada por un dato de tipo FunciÛn,
+/** Eval√∫a una funci√≥n, representada por un dato de tipo Funci√≥n,
     en un punto x.
 
-    Entradas:un real que representa z y una funciÛn (par·metros dato).
-    Salidas:un real (resultado funciÛn).
+    Entradas:un real que representa z y una funci√≥n (par√°metros dato).
+    Salidas:un real (resultado funci√≥n).
 */
 
 double evaluaFuncion(double x, const Funcion &z)
@@ -202,16 +202,16 @@ double evaluaFuncion(double x, const Funcion &z)
     return suma;
 }
 
-/** Dado una cartera de inversiÛn que contiene las operaciones de
-    compra/venta de unidades de un ⁄NICO fondo, asÌ
-    como el valor de la inversiÛn en el fondo en una fecha de referencia,
-    calcula los coeficientes y exponentes de la funciÛn F(z)
+/** Dado una cartera de inversi√≥n que contiene las operaciones de
+    compra/venta de unidades de un √öNICO fondo, as√≠
+    como el valor de la inversi√≥n en el fondo en una fecha de referencia,
+    calcula los coeficientes y exponentes de la funci√≥n F(z)
     necesaria para determinar el TIR del producto. Se supone que la
     fecha de referencia es posterior a la fecha de todas las operaciones.
 
-    Entradas: la cartera, la fecha de referencia m·s un real
-    que es el valor de referencia (Par·metros dato).
-    Salidas: un dato de tipo FunciÛn (par·metro resultado).
+    Entradas: la cartera, la fecha de referencia m√°s un real
+    que es el valor de referencia (Par√°metros dato).
+    Salidas: un dato de tipo Funci√≥n (par√°metro resultado).
 
 */
 void encuentraFuncionTIR(const Cartera &c, Fecha f, double valor, Funcion &x)
@@ -227,11 +227,11 @@ void encuentraFuncionTIR(const Cartera &c, Fecha f, double valor, Funcion &x)
     x.nTerminos++;
 }
 
-/** Dado un dato de tipo Funcion, calcula una de sus raÌces en el
+/** Dado un dato de tipo Funcion, calcula una de sus ra√≠ces en el
     intervalo x\in[0,3].
 
-    Entradas: La funcion de donde queremos calcular el Tir (par·metro dato).
-    Salidas: El resultado para que la funciÛn de cero (resultado de la funciÛn).
+    Entradas: La funcion de donde queremos calcular el Tir (par√°metro dato).
+    Salidas: El resultado para que la funci√≥n de cero (resultado de la funci√≥n).
 */
 
 double calculaTIR(const Funcion &z)
@@ -254,12 +254,12 @@ double calculaTIR(const Funcion &z)
 
 /** Dado un dato de tipo Cartera, que contiene las operaciones
     realizadas sobre posiblemente varios fondos, crea otro
-    dato de tipo Cartera que sÛlo contiene las operaciones sobre
+    dato de tipo Cartera que s√≥lo contiene las operaciones sobre
     un fondo dado.
 
     Entradas:La cartera de donde sacaremos los fondos que queremos y
-    el nombre del fondo que queremos seleccionar (par·metros dato).
-    Salidas:Una cartera con los fondos que queremos (resultado funciÛn).
+    el nombre del fondo que queremos seleccionar (par√°metros dato).
+    Salidas:Una cartera con los fondos que queremos (resultado funci√≥n).
 */
 
 Cartera creaCarteraFondo( Cartera c, const char fondo[])
@@ -281,8 +281,8 @@ Cartera creaCarteraFondo( Cartera c, const char fondo[])
 /** Muestra en pantalla los nombres de los fondos y su TIR contenidos
     en las primeras componentes de un array.
 
-    Entradas:El array de TirFondo que queremos decir y el tamaÒo en naturales
-    del array introducido(par·metros dato).
+    Entradas:El array de TirFondo que queremos decir y el tama√±o en naturales
+    del array introducido(par√°metros dato).
     Salidas:por pantalla que indica el fondo con su TIR.
 */
 
@@ -295,10 +295,10 @@ void muestraFondosyTIR(const TirFondo x[], int n)
 }
 
 /** Dado un array cuyas componentes son de tipo TirFondo, encuentra
-    la que contiene el valor m·ximo en el campo tir.
+    la que contiene el valor m√°ximo en el campo tir.
 
-    Entradas: un array TirFondo y un entero de su tamaÒo (par·metros dato) .
-    Salidas:un entero que indica el Ìndice del mejor fondo (resultado funciÛn).
+    Entradas: un array TirFondo y un entero de su tama√±o (par√°metros dato) .
+    Salidas:un entero que indica el √≠ndice del mejor fondo (resultado funci√≥n).
 */
 
 int encuentraMejorFondo(const TirFondo x[], int n)
