@@ -1,13 +1,13 @@
 /*Equipo A2
 Trabajo hecho por:
 Jorge Martinez Clavero
-Alejandro Córdoba Ruiz
-Guillermo Gracía de Miguel.*/
+Alejandro CÃ³rdoba Ruiz
+Guillermo GracÃ­a de Miguel.*/
 
-/*Datos de entrada: Un real (cIndependencia) que pide el capital de independencia y un entero (t) para saber el número de años*/
-/*Datos de salida: Por cada año transcurrido mostramos por pantalla el interés producido (interes, de tipo real) en ese periodo
-y el capital final (cFinal, de tipo real) del propio año. Además también indicamos el año que se consigue la independencia financiera
-(posindependencia, de tipo entero) y por último el TIR (r, de tipo real).*/
+/*Datos de entrada: Un real (cIndependencia) que pide el capital de independencia y un entero (t) para saber el nÃºmero de aÃ±os*/
+/*Datos de salida: Por cada aÃ±o transcurrido mostramos por pantalla el interÃ©s producido (interes, de tipo real) en ese periodo
+y el capital final (cFinal, de tipo real) del propio aÃ±o. AdemÃ¡s tambiÃ©n indicamos el aÃ±o que se consigue la independencia financiera
+(posindependencia, de tipo entero) y por Ãºltimo el TIR (r, de tipo real).*/
 #include <iostream>
 #include <math.h>
 
@@ -15,18 +15,18 @@ using namespace std;
 
 int main()
 {
-    //La sentencia siguiente interpreta correctamente las eñes y las vocales
-    //con tilde que escribimos en las cadenas que escribimos en nuestro código.
+    //La sentencia siguiente interpreta correctamente las eÃ±es y las vocales
+    //con tilde que escribimos en las cadenas que escribimos en nuestro cÃ³digo.
     setlocale(LC_CTYPE, "spanish");
 
-    //La sentencia siguiente establece que cout escriba los números con 8
-    //dígitos significativos (si no se indica nada se escriben con 6 dígitos).
+    //La sentencia siguiente establece que cout escriba los nÃºmeros con 8
+    //dÃ­gitos significativos (si no se indica nada se escriben con 6 dÃ­gitos).
     cout.precision(8);
 
     //Juego de pruebas 1.
-    //9% de rentabilidad anual todos los años
-    //El primer año se aportaron 10.000 euros.
-    //El resto de los años, 4.000 euros cada año
+    //9% de rentabilidad anual todos los aÃ±os
+    //El primer aÃ±o se aportaron 10.000 euros.
+    //El resto de los aÃ±os, 4.000 euros cada aÃ±o
     /*    const int MAX_A=30;
         double c[MAX_A] = {10000, 4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000,
                            4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000,
@@ -36,7 +36,7 @@ int main()
                                      9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9
                                     };
     */
-    //Juego de pruebas 2. Rentabilidades del índice MSCI World con reinversión de
+    //Juego de pruebas 2. Rentabilidades del Ã­ndice MSCI World con reinversiÃ³n de
     //dividendos. Desde el 31/12/1969 al 31/12/2019
     const int MAX_A=50;
     double c[MAX_A]= {250, 250, 250, 250, 250, 250, 250, 250, 250, 250, 250, 250, 250,
@@ -73,7 +73,7 @@ int main()
         cin>>cIndependencia;
     }
 
-    cout<<"Escriba el tiempo de inversión:"<<endl;
+    cout<<"Escriba el tiempo de inversiÃ³n:"<<endl;
     cin>>t;
 
     while(t<=0||t>MAX_A)
@@ -81,25 +81,25 @@ int main()
         cout<<"Introduzca un valor positivo, y menor que "<<MAX_A<<" :"<<endl;
         cin>>t;
     }
-    /*Calculamos el capital final y, a la vez, indicamos el interés de cada año*/
+    /*Calculamos el capital final y, a la vez, indicamos el interÃ©s de cada aÃ±o*/
     for (int i=1; i<=t; i++)
     {
         cFinal=(c[i-1]+cFinal)*(1+(tasaInteres[i-1]/100));
         interes=cFinal-c0Final-c[i-1];
         c0Final=cFinal;
-        /*Calculamos en que año se consigue la independencia financiera*/
+        /*Calculamos en que aÃ±o se consigue la independencia financiera*/
         if(cFinal>=cIndependencia&&k)
         {
             k=false;
             posindependencia=i;
         }
-        cout<<"Al final del año "<<i<<"    "<<interes<<"    "<<cFinal<<endl;
+        cout<<"Al final del aÃ±o "<<i<<"    "<<interes<<"    "<<cFinal<<endl;
     }
     if(k)
         cout<<"NO ha logrado la independencia financiera"<<endl;
     else
-        cout<<"La independencia financiera se alcanza al final del año "<<posindependencia<<endl;
-    /*Encontramos la mayor y menor tasa de interés para poder aplicar Bolzano*/
+        cout<<"La independencia financiera se alcanza al final del aÃ±o "<<posindependencia<<endl;
+    /*Encontramos la mayor y menor tasa de interÃ©s para poder aplicar Bolzano*/
     for(int i=1; i<t; i++)
     {
         if(tasaInteres[i]>Maximo)
@@ -107,11 +107,11 @@ int main()
         if(tasaInteres[i]<Minimo)
             Minimo=tasaInteres[i];
     }
-    /*Sabemos que la función evaluada con r = Maximo inicial es >=0 y con r = Mínimo inicial es <=0.
-    Si r = Maximo inicial o r = Minimo inicial la función solo podrá ser igual a 0 en el caso (como en juego de pruebas 1)
+    /*Sabemos que la funciÃ³n evaluada con r = Maximo inicial es >=0 y con r = MÃ­nimo inicial es <=0.
+    Si r = Maximo inicial o r = Minimo inicial la funciÃ³n solo podrÃ¡ ser igual a 0 en el caso (como en juego de pruebas 1)
     en el que las tasas de interes anuales se mantienen constantes (Maximo inicial = Minimo inicial).
-    Si esto ocurre, b tomará el valor de 0 y terminará el bucle, siendo r el tir.
-    Si no, la función tendrá una raiz en el intervalo [1+(Minimo/100),1+(Maximo/100)] y comenzaremos el metodo de bisección
+    Si esto ocurre, b tomarÃ¡ el valor de 0 y terminarÃ¡ el bucle, siendo r el tir.
+    Si no, la funciÃ³n tendrÃ¡ una raiz en el intervalo [1+(Minimo/100),1+(Maximo/100)] y comenzaremos el metodo de bisecciÃ³n
     evaluando directamente en el punto medio.*/
 
     do
