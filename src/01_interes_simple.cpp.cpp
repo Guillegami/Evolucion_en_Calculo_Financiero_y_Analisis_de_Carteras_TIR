@@ -1,7 +1,7 @@
 /* Equipo A02
-Alejandro Córdoba Ruiz
-Guillermo García de Miguel
-Jorge Martínez Clavero
+Alejandro CÃ³rdoba Ruiz
+Guillermo GarcÃ­a de Miguel
+Jorge MartÃ­nez Clavero
 */
 #include <iostream>
 using namespace std;
